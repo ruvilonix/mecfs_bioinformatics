@@ -17,6 +17,8 @@ STRING_PREFERRED_NAME_COL = "preferred_name"
 # Columns of the cluster files.
 STRING_CLUSTER_ID_COL = "cluster_id"
 STRING_CLUSTER_PROTEIN_ID_COL = "protein_id"
+STRING_CLUSTER_SIZE_COL = "cluster_size"
+STRING_CLUSTER_DESCRIPTION_COL = "best_described_by"
 
 # Name of the gene connectedness covariate in the MAGMA covariate file.
 STRING_DEGREE_COVAR = "degree"
