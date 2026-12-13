@@ -2,8 +2,8 @@ from pathlib import Path
 
 import polars.testing
 
-from mecfs_bio.asset_generator.magma_gene_covar_asset_generator import (
-    generate_magma_gene_covar_tasks,
+from mecfs_bio.asset_generator.magma_gene_set_analysis_asset_generator import (
+    generate_magma_gene_set_analysis_tasks,
 )
 from mecfs_bio.assets.gwas.me_cfs.decode_me.analysis.magma.decode_me_hba_magma_analysis import (
     DECODE_ME_HBA_MAGMA_TASKS,
@@ -19,28 +19,30 @@ from mecfs_bio.build_system.rebuilder.verifying_trace_rebuilder.tracer.imohash i
     ImoHasher,
 )
 from mecfs_bio.build_system.runner.simple_runner import SimpleRunner
+from mecfs_bio.build_system.task.magma.magma_gene_set_analysis_task import ModelParams
 from mecfs_bio.constants.magma_constants import MAGMA_VARIABLE_COLUMN
 from test_mecfs_bio.system.util import log_on_error
 
 
 def test_generator_reproduces_human_brain_atlas_analysis(tmp_path: Path) -> None:
     """
-    Give the gene covariate generator the inputs and settings of the human brain atlas analysis
-    of DecodeME, and check that its final table is the same as that of the human brain atlas
-    generator.
+    Give the generator the inputs and settings of the human brain atlas analysis of DecodeME,
+    which is a gene property analysis, and check that its final table is the same as that of
+    the human brain atlas generator.
 
     The human brain atlas analysis adjusts for no column of its covariate file, so this does not
-    cover condition_on.
+    cover conditioning. It also does not cover gene set mode.
     """
     info_store = tmp_path / "info_store.yaml"
     asset_root = tmp_path / "asset_store"
     asset_root.mkdir(parents=True, exist_ok=True)
-    tasks = generate_magma_gene_covar_tasks(
+    tasks = generate_magma_gene_set_analysis_tasks(
         "test_decode_me_hba_inputs",
         magma_gene_analysis_task=DECODE_ME_HBA_MAGMA_TASKS.magma_gene_analysis_task,
-        gene_covar_task=MAGMA_ENTREZ_SPECIFICITY_MATRIX_HBCA_RNA_DUNCAN,
+        gene_set_or_covar_task=MAGMA_ENTREZ_SPECIFICITY_MATRIX_HBCA_RNA_DUNCAN,
         labels_task=DUNCAN_ET_AL_2025_ST1_LABEL_COLS,
-        condition_on=[],
+        set_or_covar="covar",
+        model_params=ModelParams(direction_covar="greater", condition_hide=[]),
         alpha=0.01,
         multiple_testing_method="bonferroni",
     )

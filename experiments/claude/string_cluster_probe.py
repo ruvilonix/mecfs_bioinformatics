@@ -19,8 +19,8 @@ Run with: pixi r python -m experiments.claude.string_cluster_probe
 import polars as pl
 
 from mecfs_bio.analysis.runner.default_runner import DEFAULT_RUNNER
-from mecfs_bio.asset_generator.magma_gene_covar_asset_generator import (
-    MagmaGeneCovarTasks,
+from mecfs_bio.asset_generator.magma_gene_set_analysis_asset_generator import (
+    MagmaGeneSetAnalysisTasks,
 )
 from mecfs_bio.assets.gwas.asthma.han_et_al_2022.analysis.asthma_string_cluster_analysis import (
     HAN_ASTHMA_STRING_CLUSTER_TASKS,
@@ -39,7 +39,7 @@ IMMUNE_PATTERN = "(?i)immun|cytokine|interleukin|interferon|inflammat|leukocyte|
 TOP_N = 10
 
 
-def _run(tasks: MagmaGeneCovarTasks) -> pl.DataFrame:
+def _run(tasks: MagmaGeneSetAnalysisTasks) -> pl.DataFrame:
     result = DEFAULT_RUNNER.run(tasks.terminal_tasks(), incremental_save=True)
     asset = result[tasks.multiple_testing_task.asset_id]
     assert isinstance(asset, FileAsset)
