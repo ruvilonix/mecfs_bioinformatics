@@ -9,12 +9,16 @@ reported by both studies.
 
 DECODE_ME_MILLION_VETERANS_META_STRING_CLUSTER_TASKS tests custom-made STRING cluster scores
 against those gene scores.
+
+DECODE_ME_MILLION_VETERANS_META_STRING_CLUSTER_GENE_SET_TASKS runs a gene set analysis of the
+same clusters, for comparison.
 """
 
 from mecfs_bio.asset_generator.hba_magma_asset_generator import (
     generate_human_brain_atlas_magma_tasks,
 )
 from mecfs_bio.asset_generator.string_cluster_magma_asset_generator import (
+    generate_string_cluster_gene_set_magma_tasks,
     generate_string_cluster_magma_tasks,
 )
 from mecfs_bio.assets.gwas.me_cfs.decode_me.processed_gwas_data.decode_me_annovar_37_rsids_assignment import (
@@ -71,6 +75,12 @@ DECODE_ME_MILLION_VETERANS_META_HBA_MAGMA_TASKS = generate_human_brain_atlas_mag
 )
 
 DECODE_ME_MILLION_VETERANS_META_STRING_CLUSTER_TASKS = generate_string_cluster_magma_tasks(
+    base_name="decode_me_million_veterans_meta",
+    magma_gene_analysis_task=DECODE_ME_MILLION_VETERANS_META_HBA_MAGMA_TASKS.magma_gene_analysis_task,
+)
+
+# Gene set analysis of the same clusters, for comparison.
+DECODE_ME_MILLION_VETERANS_META_STRING_CLUSTER_GENE_SET_TASKS = generate_string_cluster_gene_set_magma_tasks(
     base_name="decode_me_million_veterans_meta",
     magma_gene_analysis_task=DECODE_ME_MILLION_VETERANS_META_HBA_MAGMA_TASKS.magma_gene_analysis_task,
 )
